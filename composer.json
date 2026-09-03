@@ -1,6 +1,6 @@
 {
     "name": "shiftechafrica/shift-code-generator",
-    "description": "This package generates code in relation to year, date and month. For instance, it uses A - Z letters for months.",
+    "description": "This package generates code in relation to year, date, and month. For instance, it uses A - Z letters for months.",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -18,7 +18,7 @@
     ],
     "minimum-stability": "stable",
     "require": {
-        "illuminate/support": "^5.8|^6.0|^7.0|^8.0|^9.0|^10|^11|^12",
+        "illuminate/support": "^5.8|^6.0|^7.0|^8.0|^9.0|^10|^11|^12|^13",
         "webpatser/laravel-uuid": "^3.0|^4.0"
     },
     "autoload": {
