@@ -153,14 +153,6 @@ trait CheckList
         return 'A';
     }
 
-
-    /**
-     * -------------------------
-     * get the number of yrs
-     * -------------------------
-     * @return int
-     */
-
     /**
      * -------------------------
      * get the number of yrs
