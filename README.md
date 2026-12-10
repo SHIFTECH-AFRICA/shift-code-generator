@@ -136,7 +136,7 @@ public function generateCode()
 
 | Version | Status | Packagist | Namespace | Release |
 |----------|--------|------------|------------|----------|
-| **1.x** | ✅ Latest | `shiftechafrica/shift-code-generator` | `ShiftechAfrica\CodeGenerator` | [v1.5.2](https://github.com/SHIFTECH-AFRICA/shift-code-generator/releases/tag/v1.5.2) |
+| **1.x** | ✅ Latest | `shiftechafrica/shift-code-generator` | `ShiftechAfrica\CodeGenerator` | [v1.5.5](https://github.com/SHIFTECH-AFRICA/shift-code-generator/releases/tag/v1.5.5) |
 
 ---
 
