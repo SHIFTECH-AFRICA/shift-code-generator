@@ -2,6 +2,7 @@
 
 namespace ShiftechAfrica\CodeGenerator\Traits;
 
+use Carbon\Carbon;
 use ShiftechAfrica\CodeGenerator\Model\ShiftCodeGenerator;
 
 trait CheckList
@@ -109,6 +110,8 @@ trait CheckList
         if ($date == 31) {
             return 'V';
         }
+
+        return 1;
     }
 
     /**
@@ -146,8 +149,17 @@ trait CheckList
         } elseif ($monthName === 'December') {
             return 'L';
         }
+
+        return 'A';
     }
 
+
+    /**
+     * -------------------------
+     * get the number of yrs
+     * -------------------------
+     * @return int
+     */
 
     /**
      * -------------------------
@@ -158,17 +170,22 @@ trait CheckList
     private function get_number_of_years(): int
     {
         if (config('shift-code-generator.use_db')) {
-            $to = now()->createFromFormat('Y-m-d H:s:i', ShiftCodeGenerator::query()->first()->created_at);
+            $to = ShiftCodeGenerator::query()->first()?->created_at;
         } else {
-            $to = now()->createFromFormat('Y-m-d H:s:i', config('shift-code-generator.year'));
+            $to = config('shift-code-generator.year');
         }
-        $from = now()->createFromFormat('Y-m-d H:s:i', today());
-        $years = $to->diffInYears($from);
 
-        // check if years is 0
+        $to = $to
+            ? Carbon::parse($to)
+            : now();
+
+        $years = $to->diffInYears(today());
+
+        // Check if years is 0
         if ($years <= 0) {
             return 1;
         }
-        return $to->diffInYears($from) + 1; // Output: 1
+
+        return $years + 1;
     }
 }
